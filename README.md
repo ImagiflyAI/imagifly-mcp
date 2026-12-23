@@ -6,6 +6,11 @@
 
 Connect your agent to [Imagifly](https://imagifly.net) to compare models, generate images and videos, and retrieve finished files. Imagifly hosts the server. This repository contains client configurations, a [remote server manifest](server.json) and a connection check. No local server is needed.
 
+## Directory listings
+
+- [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ImagiflyAI%2Fimagifly-mcp/versions/latest) — View the latest registered version and endpoint in JSON.
+- [Glama](https://glama.ai/mcp/connectors/io.github.ImagiflyAI/imagifly-mcp) — Check the connector’s health and browse all seven tools.
+
 ## Connect
 
 1. [Create an API key](https://imagifly.net/developer). Set `IMAGIFLY_API_KEY` in the environment that launches your client, or use the client's secret store.

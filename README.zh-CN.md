@@ -6,6 +6,11 @@
 
 让 AI 助手帮你查模型和价格、生成图片或视频，再把成品链接发回来。服务由 [Imagifly](https://imagifly.net) 托管，本仓库提供配置示例、[服务清单](server.json)和连接检查脚本，无需在本机部署服务。
 
+## 已收录的 MCP 目录
+
+- [官方 MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ImagiflyAI%2Fimagifly-mcp/versions/latest) — 查看最新注册版本和服务地址（JSON）。
+- [Glama](https://glama.ai/mcp/connectors/io.github.ImagiflyAI/imagifly-mcp) — 查看连接器的健康状态和全部 7 个工具。
+
 ## 连接客户端
 
 1. 在[开发者控制台](https://imagifly.net/developer)创建 API Key。把它放进启动客户端时可读取的环境变量 `IMAGIFLY_API_KEY`，或使用客户端自带的密钥管理功能。
