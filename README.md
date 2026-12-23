@@ -26,17 +26,24 @@ Connect your agent to [Imagifly](https://imagifly.net) to compare models, genera
 codex mcp add imagifly --url https://imagifly.net/api/mcp --bearer-token-env-var IMAGIFLY_API_KEY
 ```
 
-Keep keys out of prompts, URLs, commits and issue reports. A shared key spends the owner's credits.
+Keep keys out of prompts, URLs, commits and issue reports. Anyone using the full connection can spend the account's credits and list its private reference images. Use a separate account for a shared project. A second key on the same account does not isolate its library or balance.
 
 ## From a prompt to a file
 
 | Task | Images | Videos |
 | --- | --- | --- |
 | Compare supported inputs, sizes and prices | `list_image_models` | `list_video_models` |
+| Find saved images in the account's private library | `list_reference_images` | `list_reference_images` |
 | Submit a job | `generate_image` | `generate_video` |
 | Check progress and get result URLs | `get_image_generation` | `get_video_generation` |
 
-Generation uses credits when a job is accepted. Submit once, save `generation.id`, then pass it as `id` to the matching status tool until the job reaches `success` or `failed`. Repeating a generation request can create another charge.
+Only accepted image and video jobs use credits. Listing models or references and checking status are free. Submit once, save `generation.id`, then pass it as `id` to the matching status tool until the job reaches `success` or `failed`. Repeating a generation request can create another charge.
+
+To reuse a saved image with permission, call `list_reference_images` with `{}`. Choose an `images[].referenceId` and check that the selected model supports reference images. Include the following field in the generation request, replacing the placeholder with the chosen ID.
+
+```json
+{ "referenceImages": [{ "referenceId": "<saved-image-id>" }] }
+```
 
 **Example prompt**
 
@@ -50,6 +57,6 @@ With Node.js 20+ and `IMAGIFLY_API_KEY` set, run this from a checkout.
 node examples/check.mjs
 ```
 
-The script initializes an MCP session and verifies the six tool names without calling any of them. If it returns HTTP 401, check the key and restart the client from the environment where you set it.
+The script initializes an MCP session and verifies all seven tool names without calling any of them. If it returns HTTP 401, check the key and restart the client from the environment where you set it.
 
 Run `node --test` for offline checks. These use mock responses and need no credentials.

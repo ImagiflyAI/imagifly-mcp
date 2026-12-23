@@ -3,11 +3,11 @@ import { pathToFileURL } from "node:url";
 
 const url = "https://imagifly.net/api/mcp";
 const protocolVersion = "2025-06-18";
-const required = ["image", "video"].flatMap((type) => [
-  "list_" + type + "_models",
-  "generate_" + type,
-  "get_" + type + "_generation",
-]);
+const required = [
+  "list_reference_images",
+  "list_image_models", "generate_image", "get_image_generation",
+  "list_video_models", "generate_video", "get_video_generation",
+];
 
 export async function discover(key, request = fetch) {
   if (!key?.trim()) throw new Error("Set IMAGIFLY_API_KEY before running the check.");

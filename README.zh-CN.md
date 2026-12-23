@@ -26,17 +26,24 @@
 codex mcp add imagifly --url https://imagifly.net/api/mcp --bearer-token-env-var IMAGIFLY_API_KEY
 ```
 
-请勿把密钥发到聊天、网址、公开配置或 Issue 中。多人共用密钥时，生成任务会扣除密钥所属账号的积分。
+请勿把密钥发到聊天、网址、公开配置或 Issue 中。能使用完整连接的人可以消耗账号积分，也能查看该账号的私有参考图库。团队项目建议使用独立账号。同一账号下新建的密钥仍然共用图库和积分。
 
 ## 从想法到成品
 
 | 操作 | 图片 | 视频 |
 | --- | --- | --- |
 | 查询模型、尺寸和积分价格 | `list_image_models` | `list_video_models` |
+| 查看账号的私有参考图库 | `list_reference_images` | `list_reference_images` |
 | 提交生成任务 | `generate_image` | `generate_video` |
 | 查看进度和成品链接 | `get_image_generation` | `get_video_generation` |
 
-生成任务受理时会扣除积分。保存返回的 `generation.id`，用它作为查询工具的 `id` 参数，直到状态变为 `success` 或 `failed`。重复提交可能产生额外费用。
+只有图片或视频生成任务被受理时才会扣除积分。查询模型、参考图库和任务进度均免费。保存返回的 `generation.id`，用它作为查询工具的 `id` 参数，直到状态变为 `success` 或 `failed`。重复提交可能产生额外费用。
+
+获得用户授权后，可用 `{}` 调用 `list_reference_images`，从 `images[].referenceId` 中选取一张图片的 ID。确认所选模型支持参考图后，在生成请求中加入以下字段，并将占位符换成选中的 ID。
+
+```json
+{ "referenceImages": [{ "referenceId": "<saved-image-id>" }] }
+```
 
 **可以这样问**
 
@@ -50,6 +57,6 @@ codex mcp add imagifly --url https://imagifly.net/api/mcp --bearer-token-env-var
 node examples/check.mjs
 ```
 
-脚本只初始化连接并核对六个工具名称。遇到 HTTP 401 时，请确认密钥有效，并从能读取环境变量的终端重新启动客户端。
+脚本只初始化连接并核对七个工具名称，不会读取图库或提交生成任务。遇到 HTTP 401 时，请确认密钥有效，并从能读取环境变量的终端重新启动客户端。
 
 运行 `node --test` 可以执行离线测试。测试使用模拟响应，无需密钥。

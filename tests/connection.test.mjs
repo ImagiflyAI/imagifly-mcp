@@ -5,7 +5,7 @@ import { discover } from "../examples/check.mjs";
 
 const tools = [
   "list_image_models", "list_video_models", "generate_image", "generate_video",
-  "get_image_generation", "get_video_generation",
+  "get_image_generation", "get_video_generation", "list_reference_images",
 ];
 
 function mock(calls, available = tools) {
@@ -26,13 +26,15 @@ function mock(calls, available = tools) {
   };
 }
 
-test("discovers all six tools without generating anything", async () => {
+test("discovers all seven tools without reading private images or generating anything", async () => {
   const calls = [];
   assert.deepEqual((await discover("test-only", mock(calls))).sort(), [...tools].sort());
   assert.deepEqual(calls, ["initialize", "notifications/initialized", "tools/list"]);
 });
 
 test("reports missing tools and rejects absent or invalid credentials", async () => {
+  await assert.rejects(discover("test-only", mock([], tools.filter(name => name !== "list_reference_images"))),
+    /Missing tools: list_reference_images/);
   await assert.rejects(discover("test-only", mock([], tools.slice(1))), /Missing tools: list_image_models/);
   await assert.rejects(discover("", mock([])), /IMAGIFLY_API_KEY/);
   await assert.rejects(discover("test-only", async () => new Response(null, { status: 401 })), /HTTP 401/);
