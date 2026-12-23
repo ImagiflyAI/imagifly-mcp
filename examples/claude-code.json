@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "imagifly": {
+      "type": "http",
+      "url": "https://imagifly.net/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IMAGIFLY_API_KEY}"
+      }
+    }
+  }
+}

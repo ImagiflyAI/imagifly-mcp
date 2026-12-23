@@ -1,0 +1,55 @@
+<img src="assets/imagifly-mark.png" width="64" alt="Imagifly">
+
+# Imagifly MCP
+
+[English](README.md) · [创建 API Key](https://imagifly.net/developer) · [完整文档](https://imagifly.net/docs/agents) · [接入 Arcade](docs/arcade.md)
+
+让 AI 助手帮你查模型和价格、生成图片或视频，再把成品链接发回来。服务由 [Imagifly](https://imagifly.net) 托管，本仓库提供配置示例、[服务清单](server.json)和连接检查脚本，无需在本机部署服务。
+
+## 连接客户端
+
+1. 在[开发者控制台](https://imagifly.net/developer)创建 API Key。把它放进启动客户端时可读取的环境变量 `IMAGIFLY_API_KEY`，或使用客户端自带的密钥管理功能。
+2. 按下表选择客户端。如果已有其他 MCP 配置，只合并 Imagifly 这一项。
+3. 重启客户端，试着问下面这句话。
+
+> 哪些图片模型能用参考图？帮我比较一下积分价格，先别生成。
+
+| 客户端 | 设置方法 |
+| --- | --- |
+| Arcade | [添加远程 MCP 并设置密钥](docs/arcade.md) |
+| Codex | 把 [TOML 配置](examples/codex.toml)加入 `~/.codex/config.toml`，或运行下方命令 |
+| Claude Code | 将 [JSON 示例](examples/claude-code.json)合并到项目的 `.mcp.json` |
+| Cursor | 将 [JSON 示例](examples/cursor.json)合并到 `.cursor/mcp.json` |
+| 其他客户端 | 选择 Streamable HTTP，地址填 `https://imagifly.net/api/mcp`，请求头用 `Authorization: Bearer <API_KEY>` 或 `X-API-Key: <API_KEY>` |
+
+```sh
+codex mcp add imagifly --url https://imagifly.net/api/mcp --bearer-token-env-var IMAGIFLY_API_KEY
+```
+
+请勿把密钥发到聊天、网址、公开配置或 Issue 中。多人共用密钥时，生成任务会扣除密钥所属账号的积分。
+
+## 从想法到成品
+
+| 操作 | 图片 | 视频 |
+| --- | --- | --- |
+| 查询模型、尺寸和积分价格 | `list_image_models` | `list_video_models` |
+| 提交生成任务 | `generate_image` | `generate_video` |
+| 查看进度和成品链接 | `get_image_generation` | `get_video_generation` |
+
+生成任务受理时会扣除积分。保存返回的 `generation.id`，用它作为查询工具的 `id` 参数，直到状态变为 `success` 或 `failed`。重复提交可能产生额外费用。
+
+**可以这样问**
+
+> 我想做一条四秒的循环视频，画面是一艘纸船在雨后的水洼里打转。先查哪些模型支持这个时长，告诉我要多少积分。等我确认后再生成一次，做好了把视频链接发给我。
+
+## 检查连接
+
+本机有 Node.js 20 或更高版本，并已设置 `IMAGIFLY_API_KEY` 时，在仓库根目录运行以下命令。
+
+```sh
+node examples/check.mjs
+```
+
+脚本只初始化连接并核对六个工具名称。遇到 HTTP 401 时，请确认密钥有效，并从能读取环境变量的终端重新启动客户端。
+
+运行 `node --test` 可以执行离线测试。测试使用模拟响应，无需密钥。

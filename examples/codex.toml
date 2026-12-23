@@ -1,0 +1,3 @@
+[mcp_servers.imagifly]
+url = "https://imagifly.net/api/mcp"
+bearer_token_env_var = "IMAGIFLY_API_KEY"
